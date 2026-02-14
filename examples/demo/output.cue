@@ -18,6 +18,15 @@ import "quicue.ca/wbs/patterns"
 // ─── Status rollup (no graph needed) ─────────
 rollup: patterns.#StatusRollup & {Input: portfolio}
 
+// ─── Burndown tracking (no graph needed) ─────
+burndown: patterns.#BurndownData & {Input: portfolio}
+
+// ─── Milestone tracking (no graph needed) ────
+milestones: patterns.#MilestoneTracker & {
+	Input:    portfolio
+	AsOfDate: "2026-02-14"
+}
+
 // ─── Summary (main export) ───────────────────
 summary: {
 	name:   portfolio.name
