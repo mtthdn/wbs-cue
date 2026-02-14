@@ -1,20 +1,34 @@
-.PHONY: validate examples all summary toon gantt csv json clean vendor
+.PHONY: validate examples all summary toon gantt csv json clean vendor graph impact blast
 
 # ─── Validation ────────────────────────────────
 validate:
 	cue vet ./vocab/ ./patterns/ ./projections/
 
 examples:
-	cue vet ./examples/demo/
+	cue vet ./examples/demo/ ./examples/tiny/
 
 all: validate examples
 
-# ─── Analysis ─────────────────────────────────
+# ─── Analysis (CUE only) ─────────────────────
 summary:
 	cue export ./examples/demo/ -e summary --out json
 
 rollup:
 	cue export ./examples/demo/ -e rollup --out json
+
+# ─── Graph analysis (Python) ─────────────────
+# Works on any size portfolio — bypasses CUE transitive closure
+graph:
+	python3 tools/graph.py $(or $(PKG),./examples/demo/)
+
+impact:
+	python3 tools/graph.py $(or $(PKG),./examples/demo/) --impact $(TARGET)
+
+blast:
+	python3 tools/graph.py $(or $(PKG),./examples/demo/) --blast $(TARGET)
+
+cue-depth:
+	python3 tools/graph.py $(or $(PKG),./examples/demo/) --cue-depth
 
 # ─── Exports ──────────────────────────────────
 json:

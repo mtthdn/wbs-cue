@@ -35,6 +35,10 @@ summary: {
 	projects: rollup.projects
 }
 
+// ─── Flat nodes (for Python graph analysis) ──
+// Usage: cue export ./examples/demo/ -e flat --out json | python3 tools/graph.py -
+flat: (patterns.#Flatten & {Input: portfolio}).nodes
+
 // ─── Projections (no graph needed) ───────────
 toon:  (projections.#ToTOON & {Input: portfolio}).output
 gantt: (projections.#ToMermaidGantt & {Input: portfolio}).output

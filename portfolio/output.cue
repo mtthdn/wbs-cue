@@ -24,6 +24,9 @@ summary: {
 	projects: rollup.projects
 }
 
+// Flat nodes for Python graph analysis: python3 tools/graph.py ./portfolio/
+flat: (patterns.#Flatten & {Input: portfolio}).nodes
+
 // Text-based TOON format (hierarchical outline)
 toon: (projections.#ToTOON & {Input: portfolio}).output
 
